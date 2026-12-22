@@ -1,6 +1,6 @@
 # KernLogbook
 
-A free vehicle travel logbook for Odoo 20, by [Kernwave](https://kernwave.com).
+A free vehicle travel logbook for Odoo 18, by [Kernwave](https://kernwave.com).
 
 | Module | What it does |
 | --- | --- |
@@ -17,19 +17,9 @@ Each Odoo version has its own branch.
 | [`19.0`](https://github.com/KernwaveHQ/KernLogbook/tree/19.0) | 19 | Planned |
 | [`18.0`](https://github.com/KernwaveHQ/KernLogbook/tree/18.0) | 18 | Planned |
 
-## Install
+## Status
 
-1. Put both folders in your Odoo addons path and restart Odoo.
-2. Apps, Update Apps List, then install **KernLogbook**. The expense add-on installs by itself when Odoo Expenses is installed.
-3. Give each driver the **Logbook** access right, and add a vehicle under Configuration.
-
-The PDF needs `wkhtmltopdf` on the server, as all Odoo PDF reports do.
-
-## Tests
-
-```bash
-odoo server -d test_db -i kern_logbook,kern_logbook_expense --test-tags /kern_logbook,/kern_logbook_expense --stop-after-init
-```
+The Odoo 18 version is planned. This branch only has the folder layout and cannot be installed yet. The working app is on the [`20.0`](https://github.com/KernwaveHQ/KernLogbook/tree/20.0) branch.
 
 ## Please note
 
