@@ -1,0 +1,20 @@
+id,name,model_id,group_id/id,operation,domain
+access_rate_user,Rates: read,kern.logbook.rate,kern_logbook.group_kern_logbook_user,r,
+access_rate_manager,Rates: all,kern.logbook.rate,kern_logbook.group_kern_logbook_manager,crud,
+access_rate_line_user,Rate lines: read,kern.logbook.rate.line,kern_logbook.group_kern_logbook_user,r,
+access_rate_line_manager,Rate lines: all,kern.logbook.rate.line,kern_logbook.group_kern_logbook_manager,crud,
+access_vehicle_driver,Vehicles: read those driven,kern.logbook.vehicle,kern_logbook.group_kern_logbook_user,r,"['|', ('user_id', '=', user.id), ('driver_ids', 'in', user.id)]"
+access_vehicle_owner,Vehicles: own,kern.logbook.vehicle,kern_logbook.group_kern_logbook_user,cud,"[('user_id', '=', user.id)]"
+access_vehicle_manager,Vehicles: all,kern.logbook.vehicle,kern_logbook.group_kern_logbook_manager,crud,
+rule_vehicle_company,Vehicles: multi-company,kern.logbook.vehicle,,crud,"[('company_id', 'in', company_ids)]"
+access_route_user,Saved routes: own,kern.logbook.route,kern_logbook.group_kern_logbook_user,crud,"[('user_id', '=', user.id)]"
+access_route_manager,Saved routes: all,kern.logbook.route,kern_logbook.group_kern_logbook_manager,crud,
+access_logbook_user,Logbooks: own,kern.logbook,kern_logbook.group_kern_logbook_user,crud,"[('user_id', '=', user.id)]"
+access_logbook_manager,Logbooks: all,kern.logbook,kern_logbook.group_kern_logbook_manager,crud,
+rule_logbook_company,Logbooks: multi-company,kern.logbook,,crud,"[('company_id', 'in', company_ids)]"
+access_trip_user,Trips: own,kern.logbook.trip,kern_logbook.group_kern_logbook_user,crud,"[('user_id', '=', user.id)]"
+access_trip_manager,Trips: all,kern.logbook.trip,kern_logbook.group_kern_logbook_manager,crud,
+rule_trip_company,Trips: multi-company,kern.logbook.trip,,crud,"[('company_id', 'in', company_ids)]"
+access_cost_user,Costs: own,kern.logbook.cost,kern_logbook.group_kern_logbook_user,crud,"[('user_id', '=', user.id)]"
+access_cost_manager,Costs: all,kern.logbook.cost,kern_logbook.group_kern_logbook_manager,crud,
+rule_cost_company,Costs: multi-company,kern.logbook.cost,,crud,"[('company_id', 'in', company_ids)]"

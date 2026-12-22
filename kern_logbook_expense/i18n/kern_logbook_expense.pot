@@ -1,0 +1,149 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* kern_logbook_expense
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261119\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 14:38+0000\n"
+"PO-Revision-Date: 2026-12-22 14:38+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: kern_logbook_expense
+#. odoo-python
+#: code:addons/kern_logbook_expense/models/kern_logbook_trip.py:0
+msgid "%s has no employee record to claim for."
+msgstr ""
+
+#. module: kern_logbook_expense
+#. odoo-python
+#: code:addons/kern_logbook_expense/models/kern_logbook_trip.py:0
+msgid "Business kilometres %(vehicle)s, %(period)s"
+msgstr ""
+
+#. module: kern_logbook_expense
+#. odoo-python
+#: code:addons/kern_logbook_expense/models/kern_logbook_trip.py:0
+msgid ""
+"Choose the expense category for kilometres in the logbook settings, and set "
+"its cost per kilometre."
+msgstr ""
+
+#. module: kern_logbook_expense
+#: model:ir.actions.server,name:kern_logbook_expense.action_claim_trips
+#: model_terms:ir.ui.view,arch_db:kern_logbook_expense.kern_logbook_trip_view_form
+msgid "Claim Kilometres"
+msgstr ""
+
+#. module: kern_logbook_expense
+#: model:ir.module.module,summary:base.module_kern_logbook_expense
+msgid "Claim the business kilometres of your logbook as an expense"
+msgstr ""
+
+#. module: kern_logbook_expense
+#: model:ir.model,name:kern_logbook_expense.model_res_company
+msgid "Company"
+msgstr ""
+
+#. module: kern_logbook_expense
+#: model:ir.model,name:kern_logbook_expense.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: kern_logbook_expense
+#: model:ir.model.fields,field_description:kern_logbook_expense.field_kern_logbook_trip__display_name
+#: model:ir.model.fields,field_description:kern_logbook_expense.field_res_company__display_name
+#: model:ir.model.fields,field_description:kern_logbook_expense.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: kern_logbook_expense
+#. odoo-python
+#: code:addons/kern_logbook_expense/models/kern_logbook_trip.py:0
+#: model:ir.model.fields,field_description:kern_logbook_expense.field_kern_logbook_trip__expense_id
+msgid "Expense Claim"
+msgstr ""
+
+#. module: kern_logbook_expense
+#: model_terms:ir.ui.view,arch_db:kern_logbook_expense.res_config_settings_view_form
+msgid "Expense Claims"
+msgstr ""
+
+#. module: kern_logbook_expense
+#: model:ir.model.fields,field_description:kern_logbook_expense.field_kern_logbook_trip__id
+#: model:ir.model.fields,field_description:kern_logbook_expense.field_res_company__id
+#: model:ir.model.fields,field_description:kern_logbook_expense.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: kern_logbook_expense
+#: model_terms:ir.ui.view,arch_db:kern_logbook_expense.res_config_settings_view_form
+msgid ""
+"Its cost is what you pay per kilometre. Odoo's Mileage category is used when"
+" this is empty."
+msgstr ""
+
+#. module: kern_logbook_expense
+#: model:ir.module.module,shortdesc:base.module_kern_logbook_expense
+msgid "KernLogbook - Expense Claims"
+msgstr ""
+
+#. module: kern_logbook_expense
+#: model:ir.model.fields,field_description:kern_logbook_expense.field_res_company__kern_logbook_expense_product_id
+#: model:ir.model.fields,field_description:kern_logbook_expense.field_res_config_settings__kern_logbook_expense_product_id
+msgid "Kilometre Expense Category"
+msgstr ""
+
+#. module: kern_logbook_expense
+#: model_terms:ir.ui.view,arch_db:kern_logbook_expense.res_config_settings_view_form
+msgid "Kilometre category"
+msgstr ""
+
+#. module: kern_logbook_expense
+#: model_terms:ir.ui.view,arch_db:kern_logbook_expense.kern_logbook_trip_view_search
+msgid "Not Claimed"
+msgstr ""
+
+#. module: kern_logbook_expense
+#. odoo-python
+#: code:addons/kern_logbook_expense/models/kern_logbook_trip.py:0
+msgid "Sort this trip out first: %(trip)s, %(issue)s."
+msgstr ""
+
+#. module: kern_logbook_expense
+#: model:ir.model.fields,help:kern_logbook_expense.field_res_company__kern_logbook_expense_product_id
+#: model:ir.model.fields,help:kern_logbook_expense.field_res_config_settings__kern_logbook_expense_product_id
+msgid ""
+"The expense category used to claim kilometres. Its cost is the amount paid "
+"per kilometre."
+msgstr ""
+
+#. module: kern_logbook_expense
+#. odoo-python
+#: code:addons/kern_logbook_expense/models/kern_logbook_trip.py:0
+msgid ""
+"There is nothing to claim: choose finished business trips not claimed yet."
+msgstr ""
+
+#. module: kern_logbook_expense
+#. odoo-python
+#: code:addons/kern_logbook_expense/models/kern_logbook_trip.py:0
+msgid "This trip is in an expense claim. Delete the claim first."
+msgstr ""
+
+#. module: kern_logbook_expense
+#: model:ir.model,name:kern_logbook_expense.model_kern_logbook_trip
+msgid "Trip"
+msgstr ""
+
+#. module: kern_logbook_expense
+#. odoo-python
+#: code:addons/kern_logbook_expense/models/kern_logbook_trip.py:0
+msgid "id"
+msgstr ""

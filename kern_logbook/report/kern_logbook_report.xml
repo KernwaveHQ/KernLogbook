@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_logbook" model="report.paperformat">
+        <field name="name">Logbook A4 Landscape</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">12</field>
+        <field name="margin_bottom">14</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+        <field name="disable_shrinking" eval="True"/>
+    </record>
+
+    <record id="action_report_logbook" model="ir.actions.report">
+        <field name="name">Logbook</field>
+        <field name="model">kern.logbook</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kern_logbook.report_logbook</field>
+        <field name="print_report_name">'Logbook - %s - %s' % (object.name.replace('/', '-'), object.user_id.name)</field>
+        <field name="paperformat_id" ref="paperformat_logbook"/>
+        <field name="binding_model_id" ref="model_kern_logbook"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_trips" model="ir.actions.report">
+        <field name="name">Trip Log</field>
+        <field name="model">kern.logbook.trip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kern_logbook.report_trips</field>
+        <field name="print_report_name">'Trip Log'</field>
+        <field name="paperformat_id" ref="paperformat_logbook"/>
+        <field name="binding_model_id" ref="model_kern_logbook_trip"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_style">
+        <style>
+            .kl, .kl h1 { font-family: Arial, Helvetica, 'Liberation Sans', sans-serif; }
+            .kl { font-size: 11px; color: #06070b; }
+            .kl h1 { font-size: 20px; margin: 0 0 8px 0; }
+            .kl table { width: 100%; border-collapse: collapse; }
+            .kl .log { table-layout: fixed; }
+            .kl td, .kl th { line-height: 13px; }
+            .kl th { background-color: #06070b; color: #ffffff; padding: 5px; text-align: left; border: 1px solid #06070b; }
+            .kl td { word-wrap: break-word; padding: 4px 5px; border: 1px solid #b9bdc9; vertical-align: top; }
+            .kl .num { text-align: right; }
+            .kl td.num { white-space: nowrap; }
+            .kl .day { white-space: nowrap; }
+            .kl .pageno { text-align: right; font-size: 10px; padding-bottom: 4px; }
+            .kl table { page-break-inside: auto; }
+            .kl thead { display: table-header-group; }
+            .kl tr, .kl td, .kl th { page-break-inside: avoid; }
+            .kl .total td { font-weight: bold; background-color: #f1f2f6; }
+            .kl .sign td { border: 0; padding-top: 34px; }
+            .kl .line { border-top: 1px solid #06070b; padding-top: 3px; }
+        </style>
+    </template>
+
+    <!-- The pages are laid out here, as not every PDF engine repeats headings, prints footers or keeps rows whole. -->
+    <template id="report_trip_table">
+      <t t-set="pages" t-value="env['kern.logbook.trip']._split_pages(rows)"/>
+      <t t-foreach="pages" t-as="page">
+        <div class="pageno" t-attf-style="{{'' if page_first else 'page-break-before: always;'}}">
+            <t t-out="title"/>, page <t t-out="page_index + 1"/> of <t t-out="len(pages)"/>
+        </div>
+        <table class="log">
+            <thead>
+                <tr>
+                    <th style="width: 7%">Date</th>
+                    <th class="num" style="width: 7%">Opening km</th>
+                    <th class="num" style="width: 7%">Closing km</th>
+                    <th class="num" style="width: 7%">Business km</th>
+                    <th style="width: 17%">From</th>
+                    <th style="width: 18%">To</th>
+                    <th>Reason</th>
+                    <t t-if="show_costs">
+                        <th class="num" style="width: 7%">Fuel and oil</th>
+                        <th class="num" style="width: 9%">Repairs and maintenance</th>
+                    </t>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="page" t-as="row">
+                    <td class="day" t-out="row['date']"/>
+                    <td class="num"><t t-if="row['start']" t-out="row['start']" t-options="{'widget': 'float', 'precision': 1}"/></td>
+                    <td class="num"><t t-if="row['end']" t-out="row['end']" t-options="{'widget': 'float', 'precision': 1}"/></td>
+                    <td class="num"><t t-if="row['km']" t-out="row['km']" t-options="{'widget': 'float', 'precision': 1}"/></td>
+                    <td t-out="row['from']"/>
+                    <td t-out="row['to']"/>
+                    <td t-out="row['reason']"/>
+                    <t t-if="show_costs">
+                        <td class="num"><t t-if="row['fuel']" t-out="row['fuel']" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                        <td class="num"><t t-if="row['repair']" t-out="row['repair']" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                    </t>
+                </tr>
+                <tr class="total" t-if="page_last">
+                    <td>Total</td><td/><td/>
+                    <td class="num" t-out="sum(row['km'] for row in rows)" t-options="{'widget': 'float', 'precision': 1}"/>
+                    <td/><td/><td/>
+                    <t t-if="show_costs">
+                        <td class="num" t-out="sum(row['fuel'] for row in rows)" t-options="{'widget': 'float', 'precision': 2}"/>
+                        <td class="num" t-out="sum(row['repair'] for row in rows)" t-options="{'widget': 'float', 'precision': 2}"/>
+                    </t>
+                </tr>
+            </tbody>
+        </table>
+      </t>
+    </template>
+
+    <template id="report_logbook">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="article kl" t-att-data-oe-model="doc._name" t-att-data-oe-id="doc.id" t-att-data-oe-lang="doc.env.context.get('lang')">
+                    <t t-call="kern_logbook.report_style"/>
+                    <h1>Travel Logbook</h1>
+                    <table>
+                        <tr>
+                            <td style="width: 17%"><strong>Driver</strong></td><td style="width: 33%" t-out="doc.user_id.name"/>
+                            <td style="width: 30%"><strong>Opening kilometres at the beginning of the period</strong></td>
+                            <td class="num"><span t-field="doc.odometer_open"/></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vehicle</strong></td><td t-out="doc.vehicle_id.display_name"/>
+                            <td><strong>Closing kilometres at the end of the period</strong></td>
+                            <td class="num"><span t-if="doc.odometer_close" t-field="doc.odometer_close"/><span t-else="">Not entered yet</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Period</strong></td><td><t t-out="doc.date_from"/> to <t t-out="doc.date_to"/></td>
+                            <td><strong>Total kilometres</strong></td><td class="num"><span t-field="doc.total_km"/></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Status</strong></td><td><span t-field="doc.state"/></td>
+                            <td><strong>Business / private kilometres</strong></td>
+                            <td class="num"><span t-field="doc.business_km"/> / <span t-field="doc.private_km"/></td>
+                        </tr>
+                    </table>
+                    <t t-call="kern_logbook.report_trip_table" rows="doc._get_rows()" title="doc.name" show_costs="True"/>
+                    <table class="sign">
+                        <tr>
+                            <td style="width: 45%"><div class="line">Signature of the driver</div></td><td/>
+                            <td style="width: 30%"><div class="line">Date</div></td>
+                        </tr>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_trips">
+        <t t-call="web.html_container">
+            <t t-foreach="docs._get_log_groups()" t-as="group">
+                <div class="article kl">
+                    <t t-call="kern_logbook.report_style"/>
+                    <h1>Trip Log</h1>
+                    <p><strong>Driver:</strong> <t t-out="group[0].name"/> &#160; <strong>Vehicle:</strong> <t t-out="group[1].display_name"/></p>
+                    <t t-call="kern_logbook.report_trip_table" rows="group[2]" title="group[1].display_name" show_costs="False"/>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

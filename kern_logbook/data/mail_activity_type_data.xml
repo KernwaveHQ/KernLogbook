@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_activity_type_opening" model="mail.activity.type">
+        <field name="name">Opening Odometer</field>
+        <field name="summary">Enter the opening odometer reading</field>
+        <field name="icon">fa-tachometer</field>
+        <field name="res_model">kern.logbook</field>
+        <field name="delay_count">0</field>
+    </record>
+    <record id="mail_activity_type_closing" model="mail.activity.type">
+        <field name="name">Closing Odometer</field>
+        <field name="summary">Enter the closing odometer reading</field>
+        <field name="icon">fa-tachometer</field>
+        <field name="res_model">kern.logbook</field>
+        <field name="delay_count">0</field>
+    </record>
+</odoo>
